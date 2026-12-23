@@ -223,11 +223,27 @@ def foot_inner():
     <p style="margin:0">{NAME}, REALTOR®, {TITLE_LINE} · {BROKER} · {ADDR1}, {CITY} · Mobile {PHONE} · Office {OFFICE} · {EMAIL}</p>
     {marks_row(light=True)}
   </div>
-  <p class="foot__legal">© {YEAR} {NAME}, {TEAM}. Coldwell Banker and the Coldwell Banker logo are trademarks of Coldwell Banker Real Estate LLC. The Coldwell Banker® System is comprised of company owned offices which are owned by a subsidiary of Anywhere Advisors LLC and franchised offices which are independently owned and operated. Affiliated real estate agents are independent contractor sales associates, not employees. The Coldwell Banker System fully supports the principles of the Fair Housing Act and the Equal Opportunity Act. REALTOR® is a registered collective membership mark of the National Association of REALTORS®; Kelley Griffin is a member of the Grand Junction Area REALTOR® Association. Colorado license {LICENSE}.</p>
-  <p class="foot__legal foot__credit">Website built by <a href="https://griffinjacobs.com" rel="nofollow">Griffin Jacobs</a> · <a href="mailto:info@griffinjacobs.com">info@griffinjacobs.com</a></p>"""
+  <p class="foot__legal">© {YEAR} {NAME}, {TEAM}. Coldwell Banker and the Coldwell Banker logo are trademarks of Coldwell Banker Real Estate LLC. The Coldwell Banker® System is comprised of company owned offices which are owned by a subsidiary of Anywhere Advisors LLC and franchised offices which are independently owned and operated. Affiliated real estate agents are independent contractor sales associates, not employees. The Coldwell Banker System fully supports the principles of the Fair Housing Act and the Equal Opportunity Act. REALTOR® is a registered collective membership mark of the National Association of REALTORS®; Kelley Griffin is a member of the Grand Junction Area REALTOR® Association. Colorado license {LICENSE}.</p>"""
+
+def built_by():
+    """Credit bar for the site's builder, on every page under the footer. rel=nofollow is
+    what Google asks for on credit links."""
+    return """<aside class="built-by" aria-label="Website credit">
+  <div class="built-by__in">
+    <a class="built-by__who" href="https://griffinjacobs.com" rel="nofollow">
+      <picture class="built-by__mark"><source srcset="/assets/built-by/gj-still.svg" media="(prefers-reduced-motion: reduce)"><img src="/assets/built-by/gj.gif" width="56" height="56" alt="" loading="lazy" decoding="async"></picture>
+      <span class="built-by__words"><span class="built-by__name">Website by <b>Griffin Jacobs</b></span>
+      <span class="built-by__what">Websites, social media, follow-up and AI for local businesses.</span></span>
+    </a>
+    <div class="built-by__reach">
+      <a href="mailto:info@griffinjacobs.com">info@griffinjacobs.com</a>
+      <a class="built-by__site" href="https://griffinjacobs.com" rel="nofollow">griffinjacobs.com</a>
+    </div>
+  </div>
+</aside>"""
 
 def site_foot():
-    return f'<footer class="site-foot"><div class="sc-wrap"><div class="foot">{foot_inner()}</div></div></footer>'
+    return f'<footer class="site-foot"><div class="sc-wrap"><div class="foot">{foot_inner()}</div></div></footer>\n{built_by()}'
 
 SCRIPTS = """<script src="scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
@@ -414,6 +430,7 @@ def home_body():
       <a class="cta cta--solid" href="contact.html">{CTA}</a>
     </div>
     <footer class="foot">{foot_inner()}</footer>
+    {built_by()}
   </section>
 </main>
 {valley_rail(True)}
