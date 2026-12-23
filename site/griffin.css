@@ -240,6 +240,9 @@ strong { font-weight: 500; }
 .foot__nav a:hover { color: var(--gt-gold); }
 .foot__legal { max-width: 70rem; font-size: 0.7rem; color: #8E8A80; }
 .foot__legal a { color: inherit; }
+.foot__credit { margin: 0; }
+.foot__credit a { display: inline-block; padding-block: 0.4rem; text-underline-offset: 0.2em; }
+.foot__credit a:hover { color: var(--gt-gold); }
 
 /* ---------------------------------------------------- the valley line -- */
 .valley { position: fixed; inset: auto 0 0 0; z-index: 65; height: calc(2.2rem + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
