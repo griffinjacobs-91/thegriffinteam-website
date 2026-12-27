@@ -33,7 +33,8 @@ TITLE_LINE = "Broker Associate"
 PHONE = "(970) 589-6555"; PHONE_TEL = "+19705896555"
 OFFICE = "(970) 243-0456"; OFFICE_TEL = "+19702430456"
 EMAIL = "kelley@thegriffinteam.com"
-# Contact form messages are relayed to EMAIL by FormSubmit (formsubmit.co); Netlify's own form emails only reach Netlify account members.
+# Contact form messages are emailed to Kelley through Resend (netlify/functions/contact.mjs). FormSubmit (formsubmit.co) is the
+# backup, for a browser without JavaScript or when Resend can't send. Netlify's own form emails only reach Netlify account members.
 FORM_ENDPOINT = f"https://formsubmit.co/{EMAIL}"
 FORM_ENDPOINT_AJAX = f"https://formsubmit.co/ajax/{EMAIL}"
 ADDR1 = "131 N 6th St, Suite 200"; CITY = "Grand Junction, CO 81501"
@@ -635,7 +636,7 @@ def build_privacy():
 <p>This policy explains what happens to information you share on thegriffinteam.com, the website of {NAME}, {TEAM}, {BROKER}.</p>
 <h2>What I collect</h2><p>When you send the contact form, I receive the name, email, phone number, interest and message you type. I collect nothing else about you on purpose. Like every website host, mine keeps short-lived technical logs (such as IP address and browser type) to keep the site running and secure.</p>
 <h2>How I use it</h2><p>Only to answer you and help with your real estate question. Your message comes straight to my email. I never sell or rent your information, and I do not add you to a mailing list unless you ask.</p>
-<h2>Who else sees it</h2><p>My website host, Netlify, and my form provider, FormSubmit, process form messages on my behalf to deliver them to me. If you go on to work with me, your details are shared with {BROKER} as part of the transaction and handled under its privacy practices.</p>
+<h2>Who else sees it</h2><p>My website host, Netlify, and my form providers, Resend and FormSubmit, process form messages on my behalf to deliver them to me. If you go on to work with me, your details are shared with {BROKER} as part of the transaction and handled under its privacy practices.</p>
 <h2>Cookies and tracking</h2><p>This site sets no advertising or tracking cookies. Fonts load from Google Fonts, which receives your IP address when your browser requests them.</p>
 <h2>Your choices</h2><p>You can ask me to see, correct or delete the information you sent me at any time. Email {EMAIL} or call {PHONE} and I will take care of it.</p>
 <h2>Children</h2><p>This site is not meant for children under 13, and I do not knowingly collect their information.</p>
