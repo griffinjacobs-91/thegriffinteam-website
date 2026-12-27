@@ -140,7 +140,8 @@
     window.matchMedia('(min-width: 1040px)').addEventListener('change', function (e) { if (e.matches) menu.open = false; });
   }
 
-  /* ---- contact form: posts to FormSubmit, which emails Kelley. Without JS the plain POST still works. ---- */
+  /* ---- contact form: our own sender first (netlify/functions/contact.mjs), which emails Kelley. If it is not set up
+     or the message is refused, FormSubmit sends it instead. Without JS the plain POST to FormSubmit still works. ---- */
   Array.prototype.forEach.call(document.querySelectorAll("form.form[data-send]"), function (f) {
     var btn = f.querySelector('button[type="submit"]');
     var status = f.querySelector('.form__done');
@@ -149,8 +150,12 @@
       if (!f.checkValidity()) { f.reportValidity(); return; }
       btn.disabled = true;
       var data = {}; new FormData(f).forEach(function (v, k) { data[k] = v; });
-      fetch(f.getAttribute("data-send"), { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status); }); })
+      var post = function (url) {
+        return fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status); }); });
+      };
+      post("/api/contact")
+        .catch(function () { return post(f.getAttribute("data-send")); })
         .then(function () { window.location.href = "/thank-you"; })
         .catch(function () {
           btn.disabled = false;
